@@ -1,23 +1,10 @@
-## Найденные баги
+# Баг-репорты (API Booking)
 
-BUG-006
-Заголовок:
-POST /auth: неверные учётные данные возвращают 200 OK вместо кода ошибки
-Окружение: Postman 12.25, macOS 15.7.7, https://restful-booker.herokuapp.com
-Шаги:
-1. Создать запрос POST https://restful-booker.herokuapp.com/auth
-2. Заголовок Content-Type: application/json
-3. Тело: { "username": "admin", "password": "111password123456" }
-4. Нажать Send
-Ожидаемый результат:
-Код ошибки аутентификации (401), в теле нет токена.
-Фактический результат:
-200 OK, тело {"reason": "Bad credentials"}. Токен не выдан.
-Для сравнения: с верными данными 200 и поле token.
-Severity:
-Minor: доступ не получен, но статус не отражает провал авторизации
-Priority:
-Low: клиенты могут обойти это проверкой тела, сервис работает
-Воспроизводимость: 3 из 3
-
-<img width="953" height="644" alt="Снимок экрана 2026-11-10 в 22 27 36" src="https://github.com/user-attachments/assets/092ec85d-3530-414f-9a5f-3a0988294250" />
+| ID | Заголовок | Окружение | Шаги | Ожидаемый результат | Фактический результат | Связано с | Severity | Priority | Воспроизводимость | Issues |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **BUG-006** | POST /auth: неверные учётные данные возвращают `200 OK` вместо кода ошибки | Postman 12.25, macOS 15.7.7, `https://restful-booker.herokuapp.com` | 1. Создать запрос `POST /auth`<br>2. Заголовок `Content-Type: application/json`<br>3. Тело: `{ "username": "admin", "password": "111password123456" }`<br>4. Нажать Send | Код ошибки аутентификации (`401`), в теле нет токена. | `200 OK`, тело `{"reason": "Bad credentials"}`. Токен не выдан. Для сравнения: с верными данными `200` и поле `token`. | | **Minor** | **Low** | 3 из 3 | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/1) |
+| **BUG-007** | POST /booking: Отрицательная стоимость принимается | Postman 12.25, macOS 15.7.7, `https://restful-booker.herokuapp.com` | 1. Создать запрос `POST /booking`<br>2. Заголовок `Content-Type: application/json`<br>3. Тело: `"totalprice": -100`<br>4. Нажать Send | `400 Bad Request` `{"error": "Bad Request", "message": "Поле 'totalprice' не может быть отрицательным. Пожалуйста, укажите положительное число.", "field": "totalprice"}` | `200 OK`, тело: `{"bookingid": 1974, "booking": {"firstname": "Ivan", "lastname": "Testov", "totalprice": -100, "depositpaid": true, "bookingdates": {"checkin": "2027-01-01", "checkout": "2027-01-10"}, "additionalneeds": "Breakfast"}}` | REQ-003 | **Critical** | **High** | 3 из 3 | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/2) |
+| **BUG-008** | POST /booking: Выезд раньше заезда | Postman 12.25, macOS 15.7.7, `https://restful-booker.herokuapp.com` | 1. Создать запрос `POST /booking`<br>2. Заголовок `Content-Type: application/json`<br>3. Тело: `"bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-09" }`<br>4. Нажать Send | `400 Bad Request` `{"error": "Bad Request", "message": "Поле 'checkout' не может быть раньше поля 'checkin'. Пожалуйста, укажите корректное значение", "field": "checkout"}` | `200 OK`, тело: `{"bookingid": 2966, "booking": {"firstname": "Ivan", "lastname": "Testov", "totalprice": 100, "depositpaid": true, "bookingdates": {"checkin": "2027-01-10", "checkout": "2027-01-09"}, "additionalneeds": "Breakfast"}}` | REQ-005 | **Major** | **Medium** | 3 из 3 | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/3) |
+| **BUG-009** | POST /booking: Мусор вместо даты | Postman 12.25, macOS 15.7.7, `https://restful-booker.herokuapp.com` | 1. Создать запрос `POST /booking`<br>2. Заголовок `Content-Type: application/json`<br>3. Тело: `"bookingdates": { "checkin": "asdasd", "checkout": "asdasd" }`<br>4. Нажать Send | `400 Bad Request` `{"error": "Bad Request", "message": "Неверный формат даты. Пожалуйста, укажите корректное значение в формате yyyy-mm-dd", "field": "checkin", "checkout"}` | `200 OK`, тело: `"bookingdates": {"checkin": "0NaN-aN-aN", "checkout": "0NaN-aN-aN"}` | REQ-006 | **Major** | **Medium** | 3 из 3 | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/4) |
+| **BUG-010** | POST /booking: API преобразует строку "false" в поле depositpaid в true | Postman 12.25, macOS 15.7.7, `https://restful-booker.herokuapp.com` | 1. Создать запрос `POST /booking`<br>2. Заголовок `Content-Type: application/json`<br>3. Тело: `"depositpaid": "false"` (строка)<br>4. Нажать Send | API должен отклонить запрос (`400 Bad Request`) с сообщением о неверном типе данных, либо, в крайнем случае, сохранить `false`. | `200 OK`. В теле ответа `depositpaid: true`. Строка `"false"` интерпретирована как `true`. | REQ-008 | **Major** | **High** | 3 из 3 | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/5) |
+| **BUG-011** | POST /booking: API не обрабатывает ошибки клиента и возвращает 500 / нестандартные коды вместо 4xx | Postman 12.25, macOS 15.7.7, `https://restful-booker.herokuapp.com` | Создать запрос `POST /booking`.<br><br>**Кейс 1 (REQ-011):** Отправить тело без обязательного поля `firstname` (или `totalprice`, или `bookingdates`).<br><br>**Кейс 2 (REQ-013):** Отправить валидное тело без заголовка `Accept`.<br><br>**Кейс 3 (REQ-014):** Отправить валидное тело без заголовка `Content-Type`. | Во всех трёх случаях API должен вернуть код из группы **`4xx`** (ошибка клиента), например:<br>`400 Bad Request` — для отсутствующих полей.<br>`406 Not Acceptable` — для неподдерживаемого/отсутствующего `Accept`.<br>`415 Unsupported Media Type` — для отсутствующего `Content-Type`. | **Кейс 1:** `500 Internal Server Error`.<br>**Кейс 2:** `418 I'm a teapot` (шуточный код из RFC 2324).<br>**Кейс 3:** `500 Internal Server Error`. | REQ-011, REQ-013, REQ-014 | **Major** | **High** | 3 из 3 | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/6) |
