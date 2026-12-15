@@ -1,5 +1,18 @@
 # Баг-репорты (API Booking)
 
+## Базовое тело запроса
+
+```json
+{
+  "firstname": "Ivan",
+  "lastname": "Testov",
+  "totalprice": 100,
+  "depositpaid": true,
+  "bookingdates": { "checkin": "2027-01-01", "checkout": "2027-01-10" },
+  "additionalneeds": "Breakfast"
+}
+```
+
 | ID | Заголовок | Окружение | Шаги | Ожидаемый результат | Фактический результат | Связано с | Severity | Priority | Воспроизводимость | Issues |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **BUG-006** | POST /auth: неверные учётные данные возвращают `200 OK` вместо кода ошибки | Postman 12.25, macOS 15.7.7, `https://restful-booker.herokuapp.com` | 1. Создать запрос `POST /auth`<br>2. Заголовок `Content-Type: application/json`<br>3. Тело: `{ "username": "admin", "password": "111password123456" }`<br>4. Нажать Send | Код ошибки аутентификации (`401`), в теле нет токена. | `200 OK`, тело `{"reason": "Bad credentials"}`. Токен не выдан. Для сравнения: с верными данными `200` и поле `token`. | | **Minor** | **Low** | 3 из 3 | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/1) |
