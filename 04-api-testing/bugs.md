@@ -1,5 +1,14 @@
 # Баг-репорты (API Booking)
 
+| ID | Заголовок | Severity | Priority | Связано с | Issue |
+|---|---|---|---|---|---|
+| BUG-006 | POST /auth: неверные учётные данные возвращают 200 OK вместо кода ошибки | Minor | Low | — | https://github.com/dmitry12049588-png/qa-portfolio/issues/1 |
+| BUG-007 | POST /booking: отрицательная стоимость принимается | Major | High | REQ-003 | https://github.com/dmitry12049588-png/qa-portfolio/issues/2 |
+| BUG-008 | POST /booking: выезд раньше заезда | Major | High | REQ-005 | https://github.com/dmitry12049588-png/qa-portfolio/issues/3 |
+| BUG-009 | POST /booking: мусор вместо даты | Major | High | REQ-006 | https://github.com/dmitry12049588-png/qa-portfolio/issues/4 |
+| BUG-010 | POST /booking: API преобразует строку "false" в поле depositpaid в true | Major | High | REQ-008 | https://github.com/dmitry12049588-png/qa-portfolio/issues/5 |
+| BUG-011 | POST /booking: API не обрабатывает ошибки клиента и возвращает 500 / нестандартные коды вместо 4xx | Major | Medium | REQ-011, REQ-013, REQ-014 | https://github.com/dmitry12049588-png/qa-portfolio/issues/6 |
+
 ## Базовое тело запроса
 
 ```json
