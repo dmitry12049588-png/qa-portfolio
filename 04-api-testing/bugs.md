@@ -55,7 +55,7 @@ BUG-007
 Ожидаемый результат: 400 Bad Request, запись не создаётся
 Фактический результат: 200 OK, тело { "bookingid": 1974, "booking": { "firstname": "Ivan", "lastname": "Testov", "totalprice": -100, "depositpaid": true, "bookingdates": { "checkin": "2027-01-01", "checkout": "2027-01-10" }, "additionalneeds": "Breakfast" } }
 Severity: Major: отрицательная цена искажает финансовые данные, обхода на уровне API нет
-Priority: High
+Priority: High: ошибка воспроизводится одним запросом и затрагивает финансовые данные
 Воспроизводимость: 3 из 3
 REQ-003
 https://github.com/dmitry12049588-png/qa-portfolio/issues/2
@@ -72,7 +72,7 @@ BUG-008
 Ожидаемый результат: 400 Bad Request, запись не создаётся
 Фактический результат: 200 OK, тело { "bookingid": 2966, "booking": { "firstname": "Ivan", "lastname": "Testov", "totalprice": 100, "depositpaid": true, "bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-09" }, "additionalneeds": "Breakfast" } }
 Severity: Major: бронь с отрицательной длительностью нельзя использовать в расчётах
-Priority: High
+Priority: High: бронь с отрицательной длительностью ломает расчёты, обхода нет
 Воспроизводимость: 3 из 3
 REQ-005
 https://github.com/dmitry12049588-png/qa-portfolio/issues/3
@@ -89,7 +89,7 @@ BUG-009
 Ожидаемый результат: 400 Bad Request, запись не создаётся
 Фактический результат: 200 OK, тело "bookingdates": { "checkin": "0NaN-aN-aN", "checkout": "0NaN-aN-aN" }
 Severity: Major: в хранилище попадают нечитаемые даты
-Priority: High
+Priority: High: в хранилище попадают нечитаемые даты, данные непригодны для использования
 Воспроизводимость: 3 из 3
 REQ-006
 https://github.com/dmitry12049588-png/qa-portfolio/issues/4
@@ -103,10 +103,10 @@ BUG-010
 2. Заголовок Content-Type: application/json
 3. Тело: базовое тело, но "depositpaid": "false" (строка)
 4. Нажать Send
-Ожидаемый результат: API должен отклонить запрос (400 Bad Request) с сообщением о неверном типе данных, либо, в крайнем случае, сохранить false.
+Ожидаемый результат: 400 Bad Request, так как значение не является boolean.
 Фактический результат: 200 OK. В теле ответа depositpaid: true. Строка "false" интерпретирована как true.
 Severity: Major: смысл поля меняется на противоположный без ошибки
-Priority: High
+Priority: High: риск неверных бизнес-решений
 Воспроизводимость: 3 из 3
 REQ-008
 https://github.com/dmitry12049588-png/qa-portfolio/issues/5
