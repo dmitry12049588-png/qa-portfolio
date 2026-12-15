@@ -7,7 +7,8 @@
 | BUG-008 | POST /booking: выезд раньше заезда | Major | High | REQ-005 | https://github.com/dmitry12049588-png/qa-portfolio/issues/3 |
 | BUG-009 | POST /booking: мусор вместо даты | Major | High | REQ-006 | https://github.com/dmitry12049588-png/qa-portfolio/issues/4 |
 | BUG-010 | POST /booking: API преобразует строку "false" в поле depositpaid в true | Major | High | REQ-008 | https://github.com/dmitry12049588-png/qa-portfolio/issues/5 |
-| BUG-011 | POST /booking: API не обрабатывает ошибки клиента и возвращает 500 / нестандартные коды вместо 4xx | Major | Medium | REQ-011, REQ-013, REQ-014 | https://github.com/dmitry12049588-png/qa-portfolio/issues/6 |
+| BUG-011 | POST /booking: пропущенное обязательное поле и отсутствие Content-Type возвращают 500 вместо 4xx | Major | Medium | REQ-011, REQ-014 | https://github.com/dmitry12049588-png/qa-portfolio/issues/6 |
+| BUG-012 | POST /booking: запрос без заголовка Accept отклоняется с кодом 418 | Minor | Low | REQ-013 | https://github.com/dmitry12049588-png/qa-portfolio/issues/7 |
 
 ## Базовое тело запроса
 
@@ -111,18 +112,34 @@ REQ-008
 https://github.com/dmitry12049588-png/qa-portfolio/issues/5
 
 BUG-011
-Заголовок: POST /booking: API не обрабатывает ошибки клиента и возвращает 500 / нестандартные коды вместо 4xx
+Заголовок: POST /booking: пропущенное обязательное поле и отсутствие Content-Type возвращают 500 вместо 4xx
 Окружение: Postman 12.25, macOS 15.7.7, https://restful-booker.herokuapp.com
 Предусловия: нет
 Шаги:
-Создать запрос POST /booking
-Кейс 1 (REQ-011): Отправить тело без обязательного поля firstname (или totalprice, или bookingdates).
-Кейс 2 (REQ-013): отправить POST /booking с базовым телом и заголовком Content-Type: application/json. В Postman снять галочку с автоматического заголовка Accept (Headers → hidden). В Postman Console убедиться, что в Request Headers нет Accept.
-Кейс 3 (REQ-014): Отправить валидное тело без заголовка Content-Type.
-Ожидаемый результат: Во всех трёх случаях API должен вернуть код из группы 4xx (ошибка клиента), например: 400 Bad Request — для отсутствующих полей. Запрос без Accept обрабатывается как с Accept: */*: 200 OK, запись создаётся. 415 Unsupported Media Type — для отсутствующего Content-Type.
-Фактический результат: Кейс 1: 500 Internal Server Error. Кейс 2: 418, тело "I'm a Teapot" (content-type: text/plain), запись не создана. В Request Headers заголовок Accept отсутствует (скриншот в issue). Кейс 3: 500 Internal Server Error.
-Severity: Major: ошибки клиента выглядят как сбои сервера, но валидные запросы не страдают
-Priority: Medium
+1. Создать запрос POST /booking
+2. Кейс 1: базовое тело без поля firstname, заголовок Content-Type: application/json. Нажать Send. Повторить без totalprice и без bookingdates
+3. Кейс 2: базовое тело без заголовка Content-Type. В Postman Console убедиться, что Content-Type в Request Headers отсутствует. Нажать Send
+Ожидаемый результат: Кейс 1: 400 Bad Request. Кейс 2: 415 Unsupported Media Type (допустимо 400).
+Фактический результат: в обоих случаях 500 Internal Server Error, тело "Internal Server Error".
+Severity: Major: ошибки клиента выглядят как сбои сервера
+Priority: Medium: засоряет мониторинг и диагностику, но пользователей не блокирует
 Воспроизводимость: 3 из 3
-REQ-011, REQ-013, REQ-014
+Связано с: REQ-011, REQ-014
 https://github.com/dmitry12049588-png/qa-portfolio/issues/6
+
+BUG-012
+Заголовок: POST /booking: запрос без заголовка Accept отклоняется с кодом 418
+Окружение: Postman 12.25, macOS 15.7.7, https://restful-booker.herokuapp.com
+Предусловия: нет
+Шаги:
+1. Создать запрос POST /booking с базовым телом и заголовком Content-Type: application/json
+2. В Headers нажать hidden и снять галочку с Accept
+3. В Postman Console убедиться, что Accept в Request Headers отсутствует
+4. Нажать Send
+Ожидаемый результат: запрос обрабатывается как с Accept: */* (отсутствие Accept означает «принимаю любой формат»): 200 OK, запись создаётся.
+Фактический результат: 418, тело "I'm a Teapot" (content-type: text/plain), запись не создана.
+Severity: Minor: запрос отклонён, но обход есть (отправлять Accept)
+Priority: Low: стандартные клиенты отправляют Accept автоматически
+Воспроизводимость: 3 из 3
+Связано с: REQ-013
+https://github.com/dmitry12049588-png/qa-portfolio/issues/7
