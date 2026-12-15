@@ -38,22 +38,22 @@ Priority: Low
 Воспроизводимость: 3 из 3
 https://github.com/dmitry12049588-png/qa-portfolio/issues/1
 
-BUG-007
-Заголовок: POST /booking: отрицательная стоимость принимается
-Окружение: Postman 12.25, macOS 15.7.7, https://restful-booker.herokuapp.com
-Предусловия: нет
-Шаги:
-1. Создать запрос POST /booking
-2. Заголовок Content-Type: application/json
-3. Тело: базовое тело, но "totalprice": -100
-4. Нажать Send
-Ожидаемый результат: 400 Bad Request, запись не создаётся
-Фактический результат: 200 OK, тело { "bookingid": 1974, "booking": { "firstname": "Ivan", "lastname": "Testov", "totalprice": -100, "depositpaid": true, "bookingdates": { "checkin": "2027-01-01", "checkout": "2027-01-10" }, "additionalneeds": "Breakfast" } }
-Severity: Major: отрицательная цена искажает финансовые данные, обхода на уровне API нет
-Priority: High
-Воспроизводимость: 3 из 3
-REQ-003
-https://github.com/dmitry12049588-png/qa-portfolio/issues/2
+## BUG-007
+- **Заголовок:** POST /booking: отрицательная стоимость принимается
+- **Окружение:** Postman 12.25, macOS 15.7.7, https://restful-booker.herokuapp.com
+- **Предусловия:** нет
+- **Шаги:**
+  1. Создать запрос POST /booking
+  2. Заголовок Content-Type: application/json
+  3. Тело: базовое тело, но "totalprice": -100
+  4. Нажать Send
+- **Ожидаемый результат:** 400 Bad Request, запись не создаётся
+- **Фактический результат:** 200 OK, в ответе totalprice: -100
+- **Severity:** Major: ...
+- **Priority:** High: ...
+- **Воспроизводимость:** 3 из 3
+- **Связано с:** REQ-003
+- **Issue:** [#2](https://github.com/dmitry12049588-png/qa-portfolio/issues/2)
 
 BUG-008
 Заголовок: POST /booking: выезд раньше заезда
