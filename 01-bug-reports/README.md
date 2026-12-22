@@ -19,9 +19,9 @@
 
 | ID | Заголовок | Severity | Priority | Issue |
 | :--- | :--- | :--- | :--- | :--- |
-| BUG-005 | Форма оформления заказа не заполняется | Critical | High | [Ссылка](https://github.com/dmitry12049588-png/test/issues/6) |
-| BUG-002 | Лимит в 3 товара в корзине | Major | High | [Ссылка](https://github.com/dmitry12049588-png/test/issues/4) |
-| BUG-003 | Remove не удаляет товар | Major | High | [Ссылка](https://github.com/dmitry12049588-png/test/issues/5) |
+| BUG-005 | Форма оформления заказа не заполняется | Critical | High | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/10#issue-7188972022) |
+| BUG-002 | Лимит в 3 товара в корзине | Major | High | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/8#issue-7188928716) |
+| BUG-003 | Remove не удаляет товар | Major | High | [Ссылка](https://github.com/dmitry12049588-png/qa-portfolio/issues/9#issue-7188947101) |
 | BUG-001 | Одинаковые картинки у всех товаров | Major | Medium | скриншот в файле |
 | BUG-004 | Не работает сортировка | Minor | Low | скриншот в файле |
 
